@@ -1,0 +1,9 @@
+server:
+  port: 9191
+  servlet:
+    context-path: /api/api-gateway
+spring:
+  application:
+    name: api-gateway
+  config:
+    import: optional:configserver:http://localhost:8888
