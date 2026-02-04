@@ -20,9 +20,9 @@ spring:
             - id: auth-service
               uri: http://localhost:9001
               predicates:
-                - Path=/api/api-gateway/api/auth-service/**
+                - Path=/api/api-gateway/**
               filters:
-                - StripPrefix=2
+                - RewritePath=/api/api-gateway/(?<segment>.*), /api/auth-service/${segment}
                 - name: CircuitBreaker
                   args:
                     name: authServiceCircuitBreaker
